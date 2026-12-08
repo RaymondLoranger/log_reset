@@ -9,11 +9,11 @@ defmodule Log.Reset.LogPaths do
   alias Log.Reset
   alias Log.Reset.Log
 
-  @typedoc "A map assigning configured log paths to their log levels"
+  @typedoc "A map pairing each log level to its configured log path"
   @type t :: %{:logger.level() => Path.t()}
 
   @doc """
-  Creates a map assigning each configured log path to its log level.
+  Creates a map pairing each log level to its configured log path.
   """
   @spec new :: t
   def new do
