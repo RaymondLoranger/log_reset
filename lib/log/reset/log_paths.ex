@@ -22,10 +22,9 @@ defmodule Log.Reset.LogPaths do
     for id <- get_handler_ids(),
         id not in [:default, :ssl_handler],
         into: %{} do
-      dbg("++++++++++++++++++++")
-      dbg(id)
+      IO.inspect(:stdio, id, label: "++++++++++++++id+++++++++++++++")
       config = get_handler_config(id)
-      dbg(config)
+      IO.inspect(:stdio, config, label: "------------config----------")
       {:ok, %{config: %{file: path}, level: level}} = config
       # {:ok, %{config: %{file: path}, level: level}} = get_handler_config(id)
       {level, path}
