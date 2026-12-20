@@ -1,6 +1,6 @@
 # Log Reset
 
-Resets configured log files.
+Truncates and resets configured log files in Elixir apps.
 
 ## Installation
 
@@ -30,11 +30,20 @@ import Config
 config :log_reset, levels: [:debug, :info]
 ```
 
+As a convenience, `:levels` also accepts a single log level:
+
+```elixir
+import Config
+
+config :log_reset, levels: :info
+```
+
 The log levels of the files to be reset can be:
 
 - :all (default)
 - :none
-- [[Level]](https://hexdocs.pm/logger/Logger.html#module-levels)
+- [level](https://hexdocs.pm/logger/Logger.html#module-levels)
+- [[level]](https://hexdocs.pm/logger/Logger.html#module-levels)
 
 After startup, log reset can be performed selectively or globally:
 
@@ -54,4 +63,12 @@ alias Log.Reset
 
 # Resets all configured log files.
 Reset.reset_logs(:all)
+
+#### Example 3
+
+```elixir
+alias Log.Reset
+
+# Resets configured log file of level :info.
+Reset.reset_logs(:info)
 ```

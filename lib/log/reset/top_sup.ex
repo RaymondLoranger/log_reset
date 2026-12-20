@@ -13,6 +13,7 @@ defmodule Log.Reset.TopSup do
       {Server, :ok}
     ]
     |> Supervisor.start_link(name: TopSup, strategy: :one_for_one)
+    # Sends a request to the server immediately after starting it...
     |> tap(&startup_reset/1)
   end
 

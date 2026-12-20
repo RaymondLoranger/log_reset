@@ -5,6 +5,7 @@ import Config
 #   config :log_reset, levels: :all # default
 #   config :log_reset, levels: :none
 #   config :log_reset, levels: [:debug, :info]
+#   config :log_reset, levels: :info
 
 #   case config_env() do
 #     :dev -> :all

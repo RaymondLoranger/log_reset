@@ -4,7 +4,7 @@ defmodule Log.Reset.MixProject do
   def project do
     [
       app: :log_reset,
-      version: "0.1.80",
+      version: "0.1.81",
       elixir: "~> 1.11",
       start_permanent: Mix.env() == :prod,
       name: "Log Reset",
@@ -21,7 +21,7 @@ defmodule Log.Reset.MixProject do
 
   defp description do
     """
-    Resets configured log files.
+    Truncates and resets configured log files in Elixir apps.
     """
   end
 

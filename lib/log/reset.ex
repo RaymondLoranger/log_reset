@@ -1,16 +1,19 @@
 defmodule Log.Reset do
   @moduledoc """
-  Resets configured log files.
+  Clears and resets configured log files on startup or on demand.
+
+  Provides functions to inspect configured log paths, refresh path mappings,
+  and truncate log files globally (`:all`) or selectively by log level.
   """
 
   alias __MODULE__.LogPaths.Server
   alias __MODULE__.LogPaths
 
   @typedoc "Log levels"
-  @type levels :: :all | :none | [:logger.level()]
+  @type levels :: :all | :none | :logger.level() | [:logger.level()]
 
   @doc """
-  Returns a map of configured log paths.
+  Returns a map of configured log paths keyed by log level.
 
   ## Examples
 
@@ -18,28 +21,31 @@ defmodule Log.Reset do
       iex> Reset.log_paths()
       # Alphabetical list of absolute paths...
       %{
-        debug: ~c"#{File.cwd!()}/log/debug.log",
-        error: ~c"#{File.cwd!()}/log/error.log",
-        info: ~c"#{File.cwd!()}/log/info.log",
-        warning: ~c"#{File.cwd!()}/log/warning.log"
+        debug: "#{File.cwd!()}/log/debug.log",
+        error: "#{File.cwd!()}/log/error.log",
+        info: "#{File.cwd!()}/log/info.log",
+        warning: "#{File.cwd!()}/log/warning.log"
       }
   """
   @spec log_paths :: LogPaths.t()
   def log_paths, do: GenServer.call(Server, :log_paths)
 
   @doc """
-  Refreshes the map of configured log paths.
+  Reloads and updates the cached map of configured log file paths.
   """
   @spec refresh_log_paths :: LogPaths.t()
   def refresh_log_paths, do: GenServer.call(Server, :refresh)
 
   @doc """
-  Resets the configured log files of the given `levels`.
+  Truncates and resets the configured log files matching the given `levels`.
+
+  Accepts `:all`, `:none`, a single log level atom (e.g., `:error`),
+  or a list of log levels (e.g., `[:debug, :info]`).
 
   ## Examples
 
       iex> alias Log.Reset
-      iex> # No logs reset as log paths not configured...
+      iex> # Any level without a configured log path is ignored...
       iex> Reset.reset_logs([:alert, :notice])
       :ok
   """

@@ -16,10 +16,10 @@ defmodule Log.ResetTest do
       # Listed alphabetically...
       assert Reset.log_paths() ==
                %{
-                 debug: ~c"#{root_dir}/log/debug.log",
-                 error: ~c"#{root_dir}/log/error.log",
-                 info: ~c"#{root_dir}/log/info.log",
-                 warning: ~c"#{root_dir}/log/warning.log"
+                 debug: "#{root_dir}/log/debug.log",
+                 error: "#{root_dir}/log/error.log",
+                 info: "#{root_dir}/log/info.log",
+                 warning: "#{root_dir}/log/warning.log"
                }
     end
   end

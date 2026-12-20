@@ -9,6 +9,7 @@ config :elixir, ansi_enabled: true
 #   config :log_reset, levels: :all # default
 #   config :log_reset, levels: :none
 #   config :log_reset, levels: [:debug, :info]
+#   config :log_reset, levels: :info
 
 # For testing purposes only...
 config :log_reset,
