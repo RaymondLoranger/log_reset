@@ -39,8 +39,10 @@ defmodule Log.Reset do
   @doc """
   Truncates and resets the configured log files matching the given `levels`.
 
-  Accepts `:all`, `:none`, a single log level atom (e.g., `:error`),
-  or a list of log levels (e.g., `[:debug, :info]`).
+  Accepts `:all`, `:none`, a single log level atom (e.g. `:error`),
+  or a list of log levels (e.g. `[:debug, :info]`).
+
+  Any level without a configured log path is ignored.
 
   ## Examples
 
