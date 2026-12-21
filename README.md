@@ -63,6 +63,7 @@ alias Log.Reset
 
 # Resets all configured log files.
 Reset.reset_logs(:all)
+```
 
 #### Example 3
 
