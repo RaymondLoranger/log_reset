@@ -16,13 +16,13 @@ end
 
 ## Usage
 
-As a dependency, this app will (by default) reset <ins>all</ins> log files
-configured in the parent app at <ins>startup</ins>.
+As a dependency, this app will (by default) reset _all_ log files configured
+in the parent app at _startup_.
 
 ### Startup Configuration
 
-To reset specific files at <ins>startup</ins>, simply list their log levels
-under the `:levels` key in your config file:
+To reset specific files at _startup_, simply list their log levels under
+the `:levels` key in your config file:
 
 ```elixir
 import Config
