@@ -1,6 +1,6 @@
 defmodule Log.Reset do
   @moduledoc """
-  Clears and resets configured log files on startup or on demand.
+  Truncates and resets configured log files on startup or on demand.
 
   Provides functions to inspect configured log paths, refresh path mappings,
   and truncate log files globally (`:all`) or selectively by log level.
