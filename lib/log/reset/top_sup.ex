@@ -5,6 +5,7 @@ defmodule Log.Reset.TopSup do
   alias __MODULE__
   alias Log.Reset.LogPaths.Server
   alias Log.Reset
+  alias Log.Reset.Log
 
   @spec start(Application.start_type(), term) :: {:ok, pid}
   def start(_start_type, _start_args = :ok) do
@@ -22,5 +23,9 @@ defmodule Log.Reset.TopSup do
   @spec startup_reset(tuple) :: :ok
   defp startup_reset({:ok, _pid}) do
     get_env(:levels, :all) |> Reset.reset_logs()
+  end
+
+  defp startup_reset({:error, reason}) do
+    Log.error(:startup_error, {reason, __ENV__})
   end
 end

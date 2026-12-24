@@ -25,8 +25,8 @@ defmodule Log.Reset.LogPaths do
   """
   @spec new :: t
   def new do
-    # Silently ignores :default, :ssl_handler, and (if present)
-    # Logger.Backends.JsonRpc without raising a MatchError.
+    # Silently ignores handlers :default and :ssl_handler, and (if present)
+    # Logger backend Logger.Backends.JsonRpc without raising a MatchError.
     for %{config: %{file: path}, level: level} <- :logger.get_handler_config(),
         into: %{} do
       {level, to_string(path)}
@@ -44,8 +44,7 @@ defmodule Log.Reset.LogPaths do
   ## Examples
 
       iex> alias Log.Reset.LogPaths
-      iex> log_paths = LogPaths.new()
-      iex> LogPaths.reset_logs(log_paths, :all)
+      iex> LogPaths.reset_logs(%{}, :all)
       :ok
 
       iex> alias Log.Reset.LogPaths
