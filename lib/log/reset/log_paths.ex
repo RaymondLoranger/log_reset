@@ -108,13 +108,14 @@ defmodule Log.Reset.LogPaths do
     end
   end
 
-  @spec reset_log(Path.t()) :: tuple
+  @spec reset_log(Path.t()) ::
+          {:ok, Path.t()} | {:error, File.posix(), Path.t()}
   defp reset_log(log_path) do
     log_path = Path.expand(log_path)
 
     # `File.rm/1` would prevent logging results when file_check > 0.
-    case File.open(log_path, [:write]) do
-      {:ok, _pid} -> {:ok, log_path}
+    case File.write(log_path, "") do
+      :ok -> {:ok, log_path}
       {:error, :enoent} -> {:ok, log_path}
       {:error, reason} -> {:error, reason, log_path}
     end
